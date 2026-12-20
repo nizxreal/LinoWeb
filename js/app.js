@@ -207,6 +207,8 @@
       navButtons: Array.from(document.querySelectorAll('[data-nav]')),
       viewPanels: Array.from(document.querySelectorAll('.view-panel')),
       mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+      mobileNavClose: document.getElementById('mobile-nav-close'),
+      navBackdrop: document.getElementById('nav-backdrop'),
       primaryNav: document.getElementById('primary-nav'),
       brandLink: document.querySelector('.brand'),
       jumpButtons: Array.from(document.querySelectorAll('[data-jump]')),
@@ -312,6 +314,21 @@
       requestAnimationFrame(step);
     }
 
+    function setMobileDrawer(open) {
+      if (!el.primaryNav || !el.mobileMenuBtn) return;
+      el.primaryNav.classList.toggle('is-open', open);
+      el.mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      if (el.navBackdrop) {
+        el.navBackdrop.hidden = !open;
+      }
+      document.body.classList.toggle('drawer-open', open);
+      if (open && el.mobileNavClose) {
+        el.mobileNavClose.focus();
+      } else if (!open && document.activeElement && el.primaryNav.contains(document.activeElement)) {
+        el.mobileMenuBtn.focus();
+      }
+    }
+
     function switchTab(tabName) {
       state.activeTab = tabName;
       el.navButtons.forEach((btn) => {
@@ -325,10 +342,7 @@
         panel.hidden = !active;
         panel.classList.toggle('is-active', active);
       });
-      if (el.primaryNav && el.mobileMenuBtn) {
-        el.primaryNav.classList.remove('is-open');
-        el.mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      }
+      setMobileDrawer(false);
     }
 
     function populateFilterSelects() {
@@ -423,10 +437,10 @@
       }
 
       if (state.viewMode === 'grid') {
-        el.inventoryContainer.innerHTML = `<div class="inventory-grid">${list.map((item) => {
+        el.inventoryContainer.innerHTML = `<div class="inventory-grid">${list.map((item, idx) => {
           const st = computeStockStatus(item.stock, item.minStock);
           return `
-            <article class="inv-card">
+            <article class="inv-card" style="--stagger: ${idx};">
               <div>
                 <div class="inv-card-top">
                   <div>
@@ -521,12 +535,12 @@
         return;
       }
 
-      el.membersGrid.innerHTML = list.map((member) => {
+      el.membersGrid.innerHTML = list.map((member, idx) => {
         const divMeta = data.divisions.find((d) => d.id === member.division);
         const colorClass = divMeta ? `div-${divMeta.colorToken}` : 'div-cyan';
         const statusCls = member.status === 'Aktif' ? 'status-available' : 'status-low';
         return `
-          <article class="member-card">
+          <article class="member-card" style="--stagger: ${idx};">
             <div class="member-head">
               <div class="avatar-initials" aria-hidden="true">${escapeHtml(member.initials)}</div>
               <div>
@@ -546,7 +560,7 @@
     }
 
     function renderRacks() {
-      el.rackMapGrid.innerHTML = data.storageRacks.map((rack) => {
+      el.rackMapGrid.innerHTML = data.storageRacks.map((rack, idx) => {
         const itemsInRack = state.inventory.filter((i) => i.rackId === rack.id);
         const lowCount = itemsInRack.filter((i) => computeStockStatus(i.stock, i.minStock) !== 'Tersedia').length;
         const selected = state.selectedRackId === rack.id;
@@ -556,6 +570,7 @@
             class="rack-tile ${selected ? 'is-selected' : ''}"
             data-select-rack="${escapeHtml(rack.id)}"
             aria-pressed="${selected}"
+            style="--stagger: ${idx};"
           >
             <div class="rack-tile-head">
               <span class="rack-tile-id">${escapeHtml(rack.id)}</span>
@@ -719,9 +734,17 @@
 
     if (el.mobileMenuBtn && el.primaryNav) {
       el.mobileMenuBtn.addEventListener('click', () => {
-        const open = el.primaryNav.classList.toggle('is-open');
-        el.mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        const willOpen = !el.primaryNav.classList.contains('is-open');
+        setMobileDrawer(willOpen);
       });
+    }
+
+    if (el.mobileNavClose) {
+      el.mobileNavClose.addEventListener('click', () => setMobileDrawer(false));
+    }
+
+    if (el.navBackdrop) {
+      el.navBackdrop.addEventListener('click', () => setMobileDrawer(false));
     }
 
     el.jumpButtons.forEach((btn) => {
@@ -963,6 +986,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && el.primaryNav && el.primaryNav.classList.contains('is-open')) {
+        setMobileDrawer(false);
+        return;
+      }
+
       const openModalEl = [el.confirmModal, el.itemModal, el.detailModal].find((m) => m && !m.hidden);
       if (!openModalEl) return;
 

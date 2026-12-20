@@ -79,6 +79,11 @@ function testHtmlAndCss() {
   assert.ok(css.includes('prefers-reduced-motion'), 'CSS harus menghormati prefers-reduced-motion');
   assert.ok(css.includes(':focus-visible'), 'CSS harus memiliki aturan :focus-visible');
   assert.ok(css.includes('cursor: pointer'), 'CSS base harus mengatur cursor: pointer');
+  assert.ok(css.includes('backdrop-filter'), 'CSS harus memakai glassmorphism backdrop-filter');
+  assert.ok(css.includes('radial-gradient'), 'CSS harus memiliki radial ambient glow');
+  assert.ok(css.includes('@keyframes cardReveal') || css.includes('@keyframes pcbDrift'), 'CSS harus memiliki animasi keyframes');
+  assert.ok(html.includes('id="nav-backdrop"'), 'index.html harus memiliki backdrop overlay untuk drawer mobile');
+  assert.ok(html.includes('id="mobile-nav-close"'), 'index.html harus memiliki tombol tutup drawer mobile');
 
   console.log('Task 2 HTML & CSS checks: PASS');
 }
