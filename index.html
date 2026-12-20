@@ -1,436 +1,477 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LINO | Inventaris Lab LeoInnovation</title>
-  <meta name="description" content="Sistem inventaris komponen elektronika, part mekanik, denah rak, dan keanggotaan divisi LeoInnovation (LINO).">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINO — LeoInnovation Inventory & Lab Command</title>
+  <meta name="description" content="Sistem inventaris komponen elektronika, part mekanik, dan manajemen rak LeoInnovation Lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <!-- ===================================================================
+       AUTH GATE (LOGIN PAGE) — Mengunci akses sebelum login berhasil
+       =================================================================== -->
+  <div id="auth-gate" class="auth-gate" aria-hidden="false">
+    <div class="auth-bg-grid"></div>
+    <div class="auth-glow auth-glow-1"></div>
+    <div class="auth-glow auth-glow-2"></div>
 
-  <!-- Lapisan ambient background: pola PCB trace SVG + glow radial -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <svg class="pcb-pattern" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-      <defs>
-        <pattern id="lino-pcb-grid" width="140" height="140" patternUnits="userSpaceOnUse">
-          <path d="M0 35h35l15 15h35l15-15h40M20 0v28l18 18v44l-18 18v32M95 0v45l20 20v35l-20 20v20M0 105h48l12-12h36l12 12h32" fill="none" stroke="rgba(0, 240, 255, 0.14)" stroke-width="1"/>
-          <circle cx="35" cy="35" r="2.2" fill="rgba(0, 240, 255, 0.24)"/>
-          <circle cx="85" cy="50" r="2.2" fill="rgba(0, 240, 255, 0.24)"/>
-          <circle cx="115" cy="65" r="2.5" fill="rgba(255, 158, 0, 0.22)"/>
-          <circle cx="48" cy="105" r="2" fill="rgba(0, 240, 255, 0.2)"/>
-          <rect x="92" y="90" width="6" height="6" rx="1" fill="none" stroke="rgba(255, 158, 0, 0.22)" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#lino-pcb-grid)"/>
-    </svg>
-    <div class="ambient-orb ambient-orb-cyan"></div>
-    <div class="ambient-orb ambient-orb-amber"></div>
+    <div class="auth-shell">
+      <!-- Left Showcase Panel -->
+      <div class="auth-showcase">
+        <div class="auth-brand">
+          <div class="brand-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <span class="brand-name">LINO</span>
+            <span class="brand-sub">LeoInnovation Lab</span>
+          </div>
+        </div>
+
+        <div class="auth-hero">
+          <div class="auth-pill">
+            <span class="pulse-dot"></span>
+            Mechatronics & Electronics Inventory
+          </div>
+          <h1>Kendali Penuh Stok &amp; Rak Bengkel.</h1>
+          <p>Akses terbatas hanya untuk anggota dan teknisi terdaftar. Pantau komponen kritis, laci penyimpanan, dan mutasi stok secara real-time.</p>
+        </div>
+
+        <div class="auth-stats-preview">
+          <div class="preview-chip">
+            <span class="chip-label">Storage Racks</span>
+            <span class="chip-val">4 Zona</span>
+          </div>
+          <div class="preview-chip">
+            <span class="chip-label">Local Sync</span>
+            <span class="chip-val">Offline-Ready</span>
+          </div>
+          <div class="preview-chip">
+            <span class="chip-label">Access Control</span>
+            <span class="chip-val">Role-Based</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Masuk ke Sistem</h2>
+          <p>Gunakan akun lab Anda untuk membuka dashboard inventaris.</p>
+        </div>
+
+        <form id="login-form" class="auth-form" autocomplete="off">
+          <div class="field">
+            <label for="login-username">Username</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input id="login-username" type="text" placeholder="admin atau teknisi" required autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="login-password" type="password" placeholder="Masukkan password" required autocomplete="current-password" />
+              <button type="button" id="toggle-password" class="icon-btn-inline" aria-label="Tampilkan password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input id="login-remember" type="checkbox" checked />
+              <span>Ingat sesi di perangkat ini</span>
+            </label>
+          </div>
+
+          <div id="login-error" class="auth-error" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Buka Dashboard</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="auth-demo-box">
+          <span class="demo-title">Akun Demo Cepat (klik untuk isi):</span>
+          <div class="demo-pills">
+            <button type="button" class="demo-pill" data-user="admin" data-pass="lino2026">
+              <strong>admin</strong> / lino2026
+            </button>
+            <button type="button" class="demo-pill" data-user="teknisi" data-pass="lab123">
+              <strong>teknisi</strong> / lab123
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#dashboard" class="brand" data-route="dashboard">
-        <span class="brand-mark" aria-hidden="true">LINO</span>
-        <span class="brand-text">
-          <strong class="brand-title">LeoInnovation</strong>
-          <span class="brand-sub">Inventaris Lab</span>
-        </span>
-      </a>
+  <!-- ===================================================================
+       MAIN APP SHELL (TERSEMBUNYI SAMPAI LOGIN BERHASIL)
+       =================================================================== -->
+  <div id="app-shell" class="app-shell" hidden>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
-      <button
-        type="button"
-        id="mobile-menu-btn"
-        class="mobile-menu-btn"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <span>Menu</span>
-      </button>
-
-      <div id="nav-backdrop" class="nav-backdrop" hidden></div>
-      <nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama">
-        <div class="mobile-nav-header">
-          <div class="mobile-nav-brand">
-            <span class="brand-mark" aria-hidden="true">LINO</span>
-            <span class="mobile-nav-label">Navigasi Lab</span>
-          </div>
-          <button type="button" id="mobile-nav-close" class="icon-close-btn" aria-label="Tutup menu navigasi">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12"/>
-            </svg>
-          </button>
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <div class="nav-list">
-          <button type="button" class="nav-link is-active" data-nav="dashboard" aria-current="page">
-            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="9" rx="1.5"/>
-              <rect x="14" y="3" width="7" height="5" rx="1.5"/>
-              <rect x="14" y="12" width="7" height="9" rx="1.5"/>
-              <rect x="3" y="16" width="7" height="5" rx="1.5"/>
-            </svg>
-            <span>Beranda</span>
-          </button>
-          <button type="button" class="nav-link" data-nav="inventory">
-            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-              <rect x="4" y="4" width="16" height="16" rx="2"/>
-              <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
-            </svg>
-            <span>Inventaris</span>
-          </button>
-          <button type="button" class="nav-link" data-nav="members">
-            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-            <span>Anggota &amp; Divisi</span>
-          </button>
-          <button type="button" class="nav-link" data-nav="racks">
-            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-              <path d="M3 3h18v18H3zM3 9h18M3 15h18M12 3v18"/>
-            </svg>
-            <span>Denah Rak</span>
-          </button>
+        <div class="brand-text">
+          <span class="brand-name">LINO</span>
+          <span class="brand-sub">Lab Command</span>
         </div>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" class="container main-shell">
-    <!-- VIEW 1: BERANDA / DASHBOARD -->
-    <section id="view-dashboard" class="view-panel is-active" aria-labelledby="hero-heading">
-      <div class="hero-panel">
-        <div class="hero-copy">
-          <div class="system-status" id="system-status-bar">
-            <span class="led-indicator" aria-hidden="true"></span>
-            <span id="system-status-text" class="mono">Sistem Aktif: Penyimpanan Lokal Siap</span>
-          </div>
-          <h1 id="hero-heading">Inventaris Komponen LeoInnovation</h1>
-          <p class="hero-desc">
-            Pantau stok komponen elektronika, part mekanik, posisi laci penyimpanan, dan daftar anggota tim dari satu halaman statis.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-jump="inventory">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="16" rx="2"/>
-                <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3"/>
-              </svg>
-              <span>Buka Daftar Inventaris</span>
-            </button>
-            <button type="button" class="btn btn-secondary" data-jump="racks">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 3h18v18H3zM3 9h18M3 15h18M12 3v18"/>
-              </svg>
-              <span>Cek Denah Rak</span>
-            </button>
-            <button type="button" class="btn btn-ghost" data-jump="members">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-              </svg>
-              <span>Lihat Anggota Tim</span>
-            </button>
-          </div>
-        </div>
-
-        <aside class="hero-readout" aria-label="Ringkasan status rak">
-          <div class="readout-head">
-            <span class="mono readout-label">INDEX PENYIMPANAN</span>
-            <span class="mono readout-code">LINO-LAB</span>
-          </div>
-          <ul class="readout-list" id="dashboard-rack-summary"></ul>
-        </aside>
-      </div>
-
-      <div class="stats-grid" aria-label="Statistik ringkas laboratorium">
-        <article class="stat-card" style="--stagger: 0;">
-          <span class="stat-label">Jenis Komponen</span>
-          <strong class="stat-value mono" id="stat-total-types" data-counter="0">0</strong>
-          <span class="stat-meta">Item terdaftar di inventaris</span>
-        </article>
-        <article class="stat-card" style="--stagger: 1;">
-          <span class="stat-label">Total Unit Stok</span>
-          <strong class="stat-value mono" id="stat-total-units" data-counter="0">0</strong>
-          <span class="stat-meta">Akumulasi pcs, unit, dan meter</span>
-        </article>
-        <article class="stat-card stat-card-alert" style="--stagger: 2;">
-          <span class="stat-label">Perlu Restock</span>
-          <strong class="stat-value mono" id="stat-low-stock" data-counter="0">0</strong>
-          <span class="stat-meta">Komponen berstatus menipis atau habis</span>
-        </article>
-        <article class="stat-card" style="--stagger: 3;">
-          <span class="stat-label">Anggota Aktif</span>
-          <strong class="stat-value mono" id="stat-active-members" data-counter="0">0</strong>
-          <span class="stat-meta">Personel lintas 5 divisi lab</span>
-        </article>
-      </div>
-
-      <section class="alert-panel" aria-labelledby="low-stock-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="low-stock-heading">Peringatan Stok Menipis &amp; Habis</h2>
-            <p class="section-sub">Komponen dengan jumlah stok di bawah atau sama dengan batas minimum.</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-jump="inventory" data-filter-alert="true">
-            Kelola di Inventaris
-          </button>
-        </div>
-        <div id="low-stock-list" class="low-stock-list"></div>
-      </section>
-    </section>
-
-    <!-- VIEW 2: INVENTARIS -->
-    <section id="view-inventory" class="view-panel" hidden aria-labelledby="inventory-heading">
-      <div class="section-head section-head-wrap">
-        <div>
-          <h2 id="inventory-heading">Inventaris Elektronika &amp; Mekanik</h2>
-          <p class="section-sub">Perubahan data disimpan di browser (localStorage). Gunakan Export JSON untuk menyalin ke repo.</p>
-        </div>
-        <div class="toolbar-actions">
-          <button type="button" id="btn-add-item" class="btn btn-primary">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
-            <span>Tambah Komponen</span>
-          </button>
-          <button type="button" id="btn-export-json" class="btn btn-secondary">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-            </svg>
-            <span>Export JSON</span>
-          </button>
-          <button type="button" id="btn-reset-data" class="btn btn-danger-outline">Reset Data</button>
-        </div>
-      </div>
-
-      <div class="filter-bar" role="region" aria-label="Filter dan pencarian inventaris">
-        <div class="field-group field-search">
-          <label for="inv-search">Cari Komponen / Kode / Spesifikasi</label>
-          <input
-            type="search"
-            id="inv-search"
-            placeholder="Contoh: ESP32, 1N4007, Baut M3, Laci 02..."
-            autocomplete="off"
-          >
-        </div>
-        <div class="field-group">
-          <label for="inv-category">Kategori</label>
-          <select id="inv-category">
-            <option value="ALL">Semua Kategori</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="inv-rack">Lokasi Rak</label>
-          <select id="inv-rack">
-            <option value="ALL">Semua Rak</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="inv-status">Status Stok</label>
-          <select id="inv-status">
-            <option value="ALL">Semua Status</option>
-            <option value="ALERT">Menipis &amp; Habis</option>
-            <option value="Tersedia">Tersedia</option>
-            <option value="Menipis">Menipis</option>
-            <option value="Habis">Habis</option>
-          </select>
-        </div>
-        <div class="field-group field-view-toggle">
-          <span class="label-caption">Tampilan</span>
-          <div class="segmented" role="group" aria-label="Mode tampilan inventaris">
-            <button type="button" id="view-mode-grid" class="seg-btn is-active" aria-pressed="true">Grid</button>
-            <button type="button" id="view-mode-table" class="seg-btn" aria-pressed="false">Tabel</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="results-meta">
-        <span id="inv-count-label" class="mono">Menampilkan 0 komponen</span>
-        <button type="button" id="btn-clear-inv-filters" class="text-link-btn" hidden>Hapus semua filter</button>
-      </div>
-
-      <div id="inventory-container" aria-live="polite"></div>
-    </section>
-
-    <!-- VIEW 3: ANGGOTA & DIVISI -->
-    <section id="view-members" class="view-panel" hidden aria-labelledby="members-heading">
-      <div class="section-head section-head-wrap">
-        <div>
-          <h2 id="members-heading">Keanggotaan &amp; Divisi Lab</h2>
-          <p class="section-sub" id="members-data-notice">Daftar anggota dibaca dari file js/data.js agar mudah diperbarui di repositori.</p>
-        </div>
-      </div>
-
-      <div class="filter-bar members-filter-bar" role="region" aria-label="Filter anggota dan divisi">
-        <div class="field-group field-search">
-          <label for="member-search">Cari Nama, Peran, atau Keahlian</label>
-          <input
-            type="search"
-            id="member-search"
-            placeholder="Ketik nama anggota, KiCad, ESP32..."
-            autocomplete="off"
-          >
-        </div>
-        <div class="division-chips" id="division-filter-chips" role="group" aria-label="Filter berdasarkan divisi"></div>
-      </div>
-
-      <div class="results-meta">
-        <span id="member-count-label" class="mono">Menampilkan 0 anggota</span>
-      </div>
-
-      <div id="members-grid" class="members-grid" aria-live="polite"></div>
-    </section>
-
-    <!-- VIEW 4: DENAH LOKASI RAK -->
-    <section id="view-racks" class="view-panel" hidden aria-labelledby="racks-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="racks-heading">Denah Lokasi Rak Penyimpanan</h2>
-          <p class="section-sub">Pilih salah satu unit rak atau box kabel untuk melihat daftar komponen di dalamnya.</p>
-        </div>
-      </div>
-
-      <div class="racks-layout">
-        <div id="rack-map-grid" class="rack-map-grid" role="group" aria-label="Peta unit rak penyimpanan"></div>
-        <aside class="rack-inspector" aria-live="polite">
-          <div id="rack-inspector-content"></div>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>LeoInnovation (LINO) Mechatronics &amp; Electronics Lab. Siap dijalankan statis di GitHub Pages.</p>
-      <p class="mono footer-note">Data awal: ./js/data.js | Cache browser: localStorage</p>
-    </div>
-  </footer>
-
-  <!-- MODAL DETAIL KOMPONEN -->
-  <div id="detail-modal" class="modal-backdrop" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
-      <div class="modal-header">
-        <div>
-          <span id="detail-modal-id" class="mono modal-code"></span>
-          <h3 id="detail-modal-title">Detail Komponen</h3>
-        </div>
-        <button type="button" class="icon-close-btn" data-close-modal="detail-modal" aria-label="Tutup dialog detail">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
+        <button id="close-sidebar" class="icon-btn mobile-only" aria-label="Tutup menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div id="detail-modal-body" class="modal-body"></div>
-      <div class="modal-footer">
-        <button type="button" id="detail-edit-btn" class="btn btn-secondary">Edit Komponen</button>
-        <button type="button" id="detail-delete-btn" class="btn btn-danger-outline">Hapus</button>
-        <button type="button" class="btn btn-primary" data-close-modal="detail-modal">Tutup</button>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Utama">
+        <button class="nav-item is-active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="inventory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Inventaris</span>
+          <span id="nav-badge-low" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="racks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          <span>Peta Rak</span>
+        </button>
+        <button class="nav-item" data-view="members">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Anggota Tim</span>
+        </button>
+        <button class="nav-item" data-view="activity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Log Aktivitas</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="user-avatar">AD</div>
+          <div class="user-meta">
+            <span id="user-name" class="user-name">Administrator</span>
+            <span id="user-role" class="user-role">Admin</span>
+          </div>
+          <button id="btn-logout" class="icon-btn" title="Keluar" aria-label="Keluar dari sistem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
       </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar" class="icon-btn mobile-only" aria-label="Buka menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Ringkasan stok &amp; status bengkel LeoInnovation</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-global">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Cari komponen, kode, atau rak... ( / )" />
+          </div>
+          <button id="btn-export-json" class="btn btn-ghost" title="Export JSON">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hide-sm">Export</span>
+          </button>
+          <button id="btn-add-item" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Tambah Barang</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <main class="content">
+        <!-- VIEW: DASHBOARD OVERVIEW (BENTO GRID) -->
+        <section id="view-dashboard" class="view is-active">
+          <div class="bento-kpis">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Total Jenis Komponen</span>
+                <span class="kpi-icon kpi-cyan">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total-items" class="kpi-value">0</div>
+              <div class="kpi-foot">Item terdaftar di sistem</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Total Unit Fisik</span>
+                <span class="kpi-icon kpi-emerald">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total-units" class="kpi-value">0</div>
+              <div class="kpi-foot">Akumulasi seluruh stok</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Perlu Restock</span>
+                <span class="kpi-icon kpi-amber">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <div id="kpi-low-stock" class="kpi-value">0</div>
+              <div class="kpi-foot">Stok di bawah batas minimum</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Anggota Aktif</span>
+                <span class="kpi-icon kpi-violet">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </span>
+              </div>
+              <div id="kpi-members" class="kpi-value">0</div>
+              <div class="kpi-foot">Personel bengkel &amp; lab</div>
+            </article>
+          </div>
+
+          <div class="bento-main">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Peringatan Stok Menipis</h3>
+                  <p>Komponen yang perlu segera dibeli atau diisi ulang</p>
+                </div>
+                <button class="btn btn-sm btn-ghost" data-jump="inventory">Lihat Semua</button>
+              </div>
+              <div id="dashboard-low-list" class="low-stock-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Distribusi Kategori</h3>
+                  <p>Proporsi komponen berdasarkan jenis</p>
+                </div>
+              </div>
+              <div id="dashboard-category-bars" class="category-bars"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Aktivitas Terbaru</h3>
+                <p>Riwayat perubahan stok dan data terakhir</p>
+              </div>
+              <button class="btn btn-sm btn-ghost" data-jump="activity">Log Lengkap</button>
+            </div>
+            <div id="dashboard-recent-logs" class="log-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: INVENTORY -->
+        <section id="view-inventory" class="view">
+          <div class="toolbar">
+            <div class="filter-group">
+              <select id="filter-category" class="select">
+                <option value="ALL">Semua Kategori</option>
+              </select>
+              <select id="filter-rack" class="select">
+                <option value="ALL">Semua Rak</option>
+              </select>
+              <select id="filter-status" class="select">
+                <option value="ALL">Semua Status</option>
+                <option value="SAFE">Stok Aman</option>
+                <option value="LOW">Menipis</option>
+                <option value="EMPTY">Habis</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <span id="inventory-count" class="muted-text">0 item</span>
+              <button id="btn-reset-data" class="btn btn-sm btn-ghost" title="Reset ke data awal">Reset Demo</button>
+            </div>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Komponen &amp; Spesifikasi</th>
+                    <th>Kategori</th>
+                    <th>Lokasi Rak</th>
+                    <th>Stok</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: RACKS -->
+        <section id="view-racks" class="view">
+          <div id="racks-grid" class="racks-grid"></div>
+        </section>
+
+        <!-- VIEW: MEMBERS -->
+        <section id="view-members" class="view">
+          <div class="toolbar">
+            <p class="muted-text">Daftar personel yang memiliki akses dan tanggung jawab di LeoInnovation Lab.</p>
+            <button id="btn-add-member" class="btn btn-primary btn-sm">+ Tambah Anggota</button>
+          </div>
+          <div id="members-grid" class="members-grid"></div>
+        </section>
+
+        <!-- VIEW: ACTIVITY -->
+        <section id="view-activity" class="view">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Log Aktivitas Sistem</h3>
+                <p>Semua mutasi stok, penambahan barang, dan sesi login tercatat di browser ini.</p>
+              </div>
+              <button id="btn-clear-logs" class="btn btn-sm btn-ghost">Bersihkan Log</button>
+            </div>
+            <div id="full-log-list" class="log-list"></div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT KOMPONEN -->
-  <div id="item-modal" class="modal-backdrop" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+  <!-- ===================================================================
+       MODAL: TAMBAH / EDIT KOMPONEN
+       =================================================================== -->
+  <div id="item-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal="item-modal"></div>
+    <div class="modal-dialog">
       <div class="modal-header">
         <h3 id="item-modal-title">Tambah Komponen</h3>
-        <button type="button" class="icon-close-btn" data-close-modal="item-modal" aria-label="Tutup formulir komponen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
+        <button class="icon-btn" data-close-modal="item-modal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <form id="item-form" novalidate>
-        <div class="modal-body form-grid">
-          <input type="hidden" id="form-original-id">
-          <div class="field-group">
-            <label for="form-id">Kode / ID Komponen</label>
-            <input type="text" id="form-id" required placeholder="Contoh: EL-SEN-019">
+      <form id="item-form" class="modal-body">
+        <input type="hidden" id="item-edit-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="item-id">Kode Barang</label>
+            <input id="item-id" type="text" placeholder="EL-RES-001" required />
           </div>
-          <div class="field-group">
-            <label for="form-category">Kategori</label>
-            <select id="form-category" required>
-              <option value="Komponen Pasif">Komponen Pasif</option>
-              <option value="Kabel & Konektor">Kabel &amp; Konektor</option>
-              <option value="Modul & Sensor">Modul &amp; Sensor</option>
-              <option value="Mekanik & Aktuator">Mekanik &amp; Aktuator</option>
-            </select>
+          <div class="field">
+            <label for="item-category">Kategori</label>
+            <input id="item-category" type="text" list="category-suggestions" placeholder="Komponen Pasif" required />
+            <datalist id="category-suggestions">
+              <option value="Komponen Pasif"></option>
+              <option value="Mikrokontroler"></option>
+              <option value="Sensor & Modul"></option>
+              <option value="Mekanik & Fastener"></option>
+              <option value="Kabel & Konektor"></option>
+            </datalist>
           </div>
-          <div class="field-group field-full">
-            <label for="form-name">Nama Komponen</label>
-            <input type="text" id="form-name" required placeholder="Contoh: MOSFET Logic Level IRLZ44N">
+        </div>
+        <div class="field">
+          <label for="item-name">Nama Komponen</label>
+          <input id="item-name" type="text" placeholder="Resistor 10K Ohm 1/4W" required />
+        </div>
+        <div class="form-grid form-grid-3">
+          <div class="field">
+            <label for="item-stock">Stok Saat Ini</label>
+            <input id="item-stock" type="number" min="0" value="0" required />
           </div>
-          <div class="field-group">
-            <label for="form-stock">Jumlah Stok</label>
-            <input type="number" id="form-stock" min="0" step="1" required placeholder="0">
+          <div class="field">
+            <label for="item-min">Batas Minimum</label>
+            <input id="item-min" type="number" min="0" value="5" required />
           </div>
-          <div class="field-group">
-            <label for="form-min-stock">Batas Stok Menipis</label>
-            <input type="number" id="form-min-stock" min="0" step="1" required placeholder="5">
+          <div class="field">
+            <label for="item-unit">Satuan</label>
+            <input id="item-unit" type="text" value="pcs" required />
           </div>
-          <div class="field-group">
-            <label for="form-unit">Satuan</label>
-            <input type="text" id="form-unit" required placeholder="pcs / unit / meter">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="item-rack">Rak Penyimpanan</label>
+            <select id="item-rack" class="select"></select>
           </div>
-          <div class="field-group">
-            <label for="form-rack">Unit Rak</label>
-            <select id="form-rack" required></select>
+          <div class="field">
+            <label for="item-slot">Laci / Slot</label>
+            <input id="item-slot" type="text" placeholder="Laci 01" required />
           </div>
-          <div class="field-group field-full">
-            <label for="form-slot">Laci / Kompartemen Spesifik</label>
-            <input type="text" id="form-slot" required placeholder="Contoh: Laci 02">
-          </div>
-          <div class="field-group field-full">
-            <label for="form-spec">Spesifikasi Teknis</label>
-            <textarea id="form-spec" rows="2" required placeholder="Contoh: VDS 55V, ID 47A, RDS(on) 22 mOhm"></textarea>
-          </div>
-          <div class="field-group field-full">
-            <label for="form-notes">Catatan Pemakaian (Opsional)</label>
-            <textarea id="form-notes" rows="2" placeholder="Catatan pinout, tegangan kerja, atau batas arus"></textarea>
-          </div>
-          <p id="form-error" class="form-error field-full" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="item-spec">Spesifikasi Singkat</label>
+          <input id="item-spec" type="text" placeholder="1/4W, toleransi 1%, metal film" />
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="item-modal">Batal</button>
-          <button type="submit" id="form-submit-btn" class="btn btn-primary">Simpan Komponen</button>
+          <button type="button" class="btn btn-ghost" data-close-modal="item-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Komponen</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL KONFIRMASI HAPUS / RESET -->
-  <div id="confirm-modal" class="modal-backdrop" hidden>
-    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <!-- ===================================================================
+       MODAL: TAMBAH ANGGOTA
+       =================================================================== -->
+  <div id="member-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal="member-modal"></div>
+    <div class="modal-dialog modal-sm">
       <div class="modal-header">
-        <h3 id="confirm-modal-title">Konfirmasi Tindakan</h3>
-        <button type="button" class="icon-close-btn" data-close-modal="confirm-modal" aria-label="Tutup konfirmasi">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
+        <h3>Tambah Anggota Lab</h3>
+        <button class="icon-btn" data-close-modal="member-modal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div class="modal-body">
-        <p id="confirm-modal-message"></p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Batal</button>
-        <button type="button" id="confirm-accept-btn" class="btn btn-danger">Ya, Lanjutkan</button>
-      </div>
+      <form id="member-form" class="modal-body">
+        <div class="field">
+          <label for="member-name">Nama Lengkap</label>
+          <input id="member-name" type="text" placeholder="Contoh: Raka Pratama" required />
+        </div>
+        <div class="field">
+          <label for="member-role">Jabatan / Role</label>
+          <input id="member-role" type="text" placeholder="Contoh: Embedded Engineer" required />
+        </div>
+        <div class="field">
+          <label for="member-division">Divisi</label>
+          <input id="member-division" type="text" placeholder="Contoh: Hardware & PCB" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="member-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Anggota</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="./js/data.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
